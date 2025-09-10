@@ -1,0 +1,131 @@
+-- Create WOD blocks and exercises for Week 2 of the example plan
+
+-- ===========================================
+-- Week 2, Day 1: Front Squat & Gymnastics
+-- ===========================================
+
+-- Warm-up Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+('w2d1-warmup', 'w2d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'warmup', 'Squat Mobility', 'Mobility and activation for squatting', 600, 1);
+
+-- Warm-up exercises
+INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description) VALUES
+('w2d1-warmup', (SELECT id FROM movements_detailed WHERE name = 'Leg Swings' LIMIT 1), 10, 1, '10 leg swings each direction', '10 leg swings each direction'),
+('w2d1-warmup', (SELECT id FROM movements_detailed WHERE name = 'Walking Lunges' LIMIT 1), 20, 2, '20 walking lunges', '20 walking lunges'),
+('w2d1-warmup', (SELECT id FROM movements_detailed WHERE name = 'Air Squats' LIMIT 1), 15, 3, '15 air squats', '15 air squats'),
+('w2d1-warmup', (SELECT id FROM movements_detailed WHERE name = 'Front Rack Hold' LIMIT 1), 30, 4, '30 second front rack hold', '30 second front rack hold');
+
+-- Skill Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+('w2d1-skill', 'w2d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'skill', 'Handstand Progression', 'Handstand skill development', 600, 2);
+
+-- Skill exercises
+INSERT INTO wod_exercises (block_id, movement_id, duration, order_index, rx_description, scaled_description) VALUES
+('w2d1-skill', (SELECT id FROM movements_detailed WHERE name = 'Wall Walks' LIMIT 1), 300, 1, '5 minutes handstand practice', '5 minutes wall walk practice'),
+('w2d1-skill', (SELECT id FROM movements_detailed WHERE name = 'Hollow Body Hold' LIMIT 1), 120, 2, '4 x 30 second hollow holds', '4 x 15 second hollow holds');
+
+-- Strength Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, rounds, rest_between_sets, target_rpe, order_index) VALUES
+('w2d1-strength', 'w2d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'strength', 'Front Squat 4x6', 'Progressive loading front squats', 1200, 4, 180, 7, 3);
+
+-- Strength exercise
+INSERT INTO wod_exercises (block_id, movement_id, sets, reps, percentage, order_index, rx_description, scaled_description) VALUES
+('w2d1-strength', (SELECT id FROM movements_detailed WHERE name = 'Front Squats' LIMIT 1), 4, 6, 80, 1, '4x6 @ 80% 1RM', '4x6 @ moderate load');
+
+-- Metcon Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, rounds, target_rpe, order_index) VALUES
+('w2d1-metcon', 'w2d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'amrap', '10 Minute AMRAP', 'Gymnastics focused conditioning', 600, NULL, 8, 4);
+
+-- Metcon exercises
+INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description) VALUES
+('w2d1-metcon', (SELECT id FROM movements_detailed WHERE name = 'Handstand Push-ups' LIMIT 1), 3, 1, '3 handstand push-ups', '3 pike push-ups or box HSPU'),
+('w2d1-metcon', (SELECT id FROM movements_detailed WHERE name = 'Toes-to-Bar' LIMIT 1), 6, 2, '6 toes-to-bar', '6 hanging knee raises'),
+('w2d1-metcon', (SELECT id FROM movements_detailed WHERE name = 'Front Squats' LIMIT 1), 9, 3, '9 front squats @ 95/65 lbs', '9 front squats @ 65/45 lbs');
+
+-- ===========================================
+-- Week 2, Day 2: Olympic Lifting & Endurance
+-- ===========================================
+
+-- Warm-up Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+('w2d2-warmup', 'w2d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'warmup', 'Olympic Lifting Prep', 'Dynamic warm-up for explosive movements', 600, 1);
+
+-- Warm-up exercises
+INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description) VALUES
+('w2d2-warmup', (SELECT id FROM movements_detailed WHERE name = 'High Knees' LIMIT 1), 20, 1, '20 high knees', '20 high knees'),
+('w2d2-warmup', (SELECT id FROM movements_detailed WHERE name = 'Butt Kickers' LIMIT 1), 20, 2, '20 butt kickers', '20 butt kickers'),
+('w2d2-warmup', (SELECT id FROM movements_detailed WHERE name = 'Power Clean' LIMIT 1), 10, 3, '10 power cleans with empty barbell', '10 hang power cleans with PVC'),
+('w2d2-warmup', (SELECT id FROM movements_detailed WHERE name = 'Overhead Squat' LIMIT 1), 10, 4, '10 overhead squats with PVC', '10 overhead squats with PVC');
+
+-- Skill Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+('w2d2-skill', 'w2d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'skill', 'Clean Technique', 'Power clean progression and technique work', 900, 2);
+
+-- Skill exercises
+INSERT INTO wod_exercises (block_id, movement_id, sets, reps, order_index, rx_description, scaled_description) VALUES
+('w2d2-skill', (SELECT id FROM movements_detailed WHERE name = 'Power Clean' LIMIT 1), 8, 3, 1, '8x3 power cleans @ 60-70%', '8x3 hang power cleans @ light weight');
+
+-- Strength Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, rounds, rest_between_sets, target_rpe, order_index) VALUES
+('w2d2-strength', 'w2d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'strength', 'Power Clean 5RM', 'Work up to 5 rep max power clean', 1200, 1, 240, 8, 3);
+
+-- Strength exercise
+INSERT INTO wod_exercises (block_id, movement_id, sets, reps, order_index, rx_description, scaled_description) VALUES
+('w2d2-strength', (SELECT id FROM movements_detailed WHERE name = 'Power Clean' LIMIT 1), 1, 5, 1, '5 rep max power clean', 'Heavy 5 power cleans');
+
+-- Conditioning Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, target_rpe, order_index) VALUES
+('w2d2-conditioning', 'w2d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'fortime', '2K Row For Time', 'Complete 2000m row for time', 600, 8, 4);
+
+-- Conditioning exercise
+INSERT INTO wod_exercises (block_id, movement_id, distance, order_index, rx_description, scaled_description) VALUES
+('w2d2-conditioning', (SELECT id FROM movements_detailed WHERE name = 'Row' LIMIT 1), 2000, 1, '2000m row for time', '1500m row for time');
+
+-- ===========================================
+-- Week 2, Day 3: Push Press & High Intensity
+-- ===========================================
+
+-- Warm-up Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+('w2d3-warmup', 'w2d3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'warmup', 'Explosive Movement Prep', 'Prepare for explosive pressing and high intensity', 600, 1);
+
+-- Warm-up exercises
+INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description) VALUES
+('w2d3-warmup', (SELECT id FROM movements_detailed WHERE name = 'Arm Circles' LIMIT 1), 10, 1, '10 arm circles each direction', '10 arm circles each direction'),
+('w2d3-warmup', (SELECT id FROM movements_detailed WHERE name = 'Push Press' LIMIT 1), 10, 2, '10 push press with empty barbell', '10 push press with PVC'),
+('w2d3-warmup', (SELECT id FROM movements_detailed WHERE name = 'Squat Jumps' LIMIT 1), 10, 3, '10 squat jumps', '10 squat jumps'),
+('w2d3-warmup', (SELECT id FROM movements_detailed WHERE name = 'Burpees' LIMIT 1), 5, 4, '5 burpees', '5 step-up burpees');
+
+-- Strength Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, rounds, rest_between_sets, target_rpe, order_index) VALUES
+('w2d3-strength', 'w2d3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'strength', 'Push Press 3RM', 'Work up to 3 rep max push press', 1200, 1, 240, 9, 2);
+
+-- Strength exercise
+INSERT INTO wod_exercises (block_id, movement_id, sets, reps, order_index, rx_description, scaled_description) VALUES
+('w2d3-strength', (SELECT id FROM movements_detailed WHERE name = 'Push Press' LIMIT 1), 1, 3, 1, '3 rep max push press', 'Heavy 3 push press');
+
+-- Metcon Block
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, rounds, target_rpe, order_index) VALUES
+('w2d3-metcon', 'w2d3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'fortime', 'Sprint Couplet', 'High intensity short duration workout', 480, 5, 9, 3);
+
+-- Metcon exercises
+INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description) VALUES
+('w2d3-metcon', (SELECT id FROM movements_detailed WHERE name = 'Thrusters' LIMIT 1), 21, 1, '5 rounds: 21-15-12-9-6 thrusters @ 95/65 lbs', '5 rounds: 21-15-12-9-6 thrusters @ 65/45 lbs'),
+('w2d3-metcon', (SELECT id FROM movements_detailed WHERE name = 'Burpees' LIMIT 1), 21, 2, '5 rounds: 21-15-12-9-6 burpees', '5 rounds: 21-15-12-9-6 step-up burpees');
+
+-- Cool-down for all Week 2 workouts
+INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+('w2d1-cooldown', 'w2d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'cooldown', 'Recovery & Mobility', 'Cool down and stretch', 300, 5),
+('w2d2-cooldown', 'w2d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'cooldown', 'Recovery & Mobility', 'Cool down and stretch', 300, 5),
+('w2d3-cooldown', 'w2d3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'cooldown', 'Recovery & Mobility', 'Cool down and stretch', 300, 4);
+
+-- Cool-down exercises for all Week 2 workouts
+INSERT INTO wod_exercises (block_id, movement_id, duration, order_index, rx_description, scaled_description) VALUES
+('w2d1-cooldown', (SELECT id FROM movements_detailed WHERE name = 'Child''s Pose' LIMIT 1), 90, 1, '90 second child''s pose', '90 second child''s pose'),
+('w2d1-cooldown', (SELECT id FROM movements_detailed WHERE name = 'Pigeon Pose' LIMIT 1), 120, 2, '2 minutes pigeon pose each side', '1 minute pigeon pose each side'),
+
+('w2d2-cooldown', (SELECT id FROM movements_detailed WHERE name = 'Couch Stretch' LIMIT 1), 120, 1, '2 minutes couch stretch each side', '1 minute couch stretch each side'),
+('w2d2-cooldown', (SELECT id FROM movements_detailed WHERE name = 'Shoulder Stretch' LIMIT 1), 90, 2, '90 second shoulder stretch', '90 second shoulder stretch'),
+
+('w2d3-cooldown', (SELECT id FROM movements_detailed WHERE name = 'Forward Fold' LIMIT 1), 120, 1, '2 minute forward fold', '2 minute forward fold'),
+('w2d3-cooldown', (SELECT id FROM movements_detailed WHERE name = 'Spinal Twist' LIMIT 1), 90, 2, '90 second spinal twist each side', '90 second spinal twist each side');

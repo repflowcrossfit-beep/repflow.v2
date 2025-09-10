@@ -1,0 +1,133 @@
+-- Plan de ejemplo simplificado para CrossFit Intermedio 4 semanas
+
+-- 1. Crear el plan principal
+INSERT INTO plans (
+  id,
+  name,
+  description,
+  duration_weeks,
+  sessions_per_week,
+  difficulty,
+  goal,
+  equipment,
+  is_public,
+  created_at,
+  updated_at
+) VALUES (
+  '550e8400-e29b-41d4-a716-446655440000',
+  'Plan CrossFit Intermedio - 4 Semanas',
+  'Plan de entrenamiento CrossFit de 4 semanas diseñado para atletas de nivel intermedio. Incluye fuerza, conditioning y técnica en sesiones de 1 hora, 3 veces por semana.',
+  4,
+  3,
+  'intermediate',
+  'Mejora de condición física general, fuerza funcional y resistencia cardiovascular',
+  ARRAY['barbell', 'dumbbells', 'kettlebells', 'pull-up bar', 'box', 'jump rope', 'wall ball'],
+  true,
+  NOW(),
+  NOW()
+);
+
+-- 2. Crear las 4 semanas
+INSERT INTO plan_weeks (
+  id,
+  plan_id,
+  week_number,
+  week_name,
+  week_description,
+  focus_area,
+  intensity_level,
+  notes,
+  created_at,
+  updated_at
+) VALUES 
+('550e8400-e29b-41d4-a716-446655440001', '550e8400-e29b-41d4-a716-446655440000', 1, 'Semana 1', 'Adaptación - Técnica y movimientos básicos', 'Técnica', 'build', 'Enfócate en la técnica correcta', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440002', '550e8400-e29b-41d4-a716-446655440000', 2, 'Semana 2', 'Construcción - Incremento de intensidad', 'Fuerza', 'build', 'Aumenta el peso gradualmente', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440003', '550e8400-e29b-41d4-a716-446655440000', 3, 'Semana 3', 'Pico - Máxima intensidad', 'Intensidad', 'peak', 'Semana de máximo esfuerzo', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440004', '550e8400-e29b-41d4-a716-446655440000', 4, 'Semana 4', 'Descarga - Recuperación activa', 'Recuperación', 'deload', 'Recuperación activa', NOW(), NOW());
+
+-- 3. Crear sesiones para Semana 1
+INSERT INTO training_sessions (
+  id,
+  plan_week_id,
+  day_of_week,
+  session_name,
+  session_description,
+  scheduled_date,
+  estimated_duration_minutes,
+  difficulty_override,
+  warm_up_notes,
+  cool_down_notes,
+  coach_notes,
+  order_index,
+  is_rest_day,
+  created_at,
+  updated_at
+) VALUES 
+-- Semana 1
+('550e8400-e29b-41d4-a716-446655440101', '550e8400-e29b-41d4-a716-446655440001', 1, 'Lunes - Fuerza + Metcon', 'Introducción a movimientos básicos', '2025-09-08', 60, 'RX', 'Movilidad dinámica 10min', 'Estiramiento 5min', 'Enfócate en la técnica', 1, false, NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440102', '550e8400-e29b-41d4-a716-446655440001', 3, 'Miércoles - Técnica + AMRAP', 'Práctica de técnica en gimnasia', '2025-09-10', 60, 'RX', 'Movilidad dinámica 10min', 'Estiramiento 5min', 'Calidad sobre cantidad', 2, false, NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440103', '550e8400-e29b-41d4-a716-446655440001', 5, 'Viernes - Fuerza + For Time', 'Combinación de fuerza y metcon', '2025-09-12', 60, 'RX', 'Movilidad dinámica 10min', 'Estiramiento 5min', 'Pace inteligente', 3, false, NOW(), NOW()),
+
+-- Semana 2
+('550e8400-e29b-41d4-a716-446655440201', '550e8400-e29b-41d4-a716-446655440002', 1, 'Lunes - Fuerza + Metcon', 'Incremento en cargas de fuerza', '2025-09-15', 60, 'RX', 'Movilidad dinámica 10min', 'Estiramiento 5min', 'Aumenta el peso gradualmente', 1, false, NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440202', '550e8400-e29b-41d4-a716-446655440002', 3, 'Miércoles - Técnica + AMRAP', 'Progresión técnica con mayor volumen', '2025-09-17', 60, 'RX', 'Movilidad dinámica 10min', 'Estiramiento 5min', 'Mayor volumen', 2, false, NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655440203', '550e8400-e29b-41d4-a716-446655440002', 5, 'Viernes - Fuerza + For Time', 'Fuerza compuesta con alta intensidad', '2025-09-19', 60, 'RX', 'Movilidad dinámica 10min', 'Estiramiento 5min', 'Alta intensidad', 3, false, NOW(), NOW());
+
+-- 4. Crear bloques para las sesiones
+INSERT INTO training_blocks (
+  id,
+  training_session_id,
+  block_type,
+  block_name,
+  block_description,
+  duration_minutes,
+  rounds,
+  time_cap_minutes,
+  rest_between_sets_seconds,
+  order_index,
+  coach_notes,
+  created_at,
+  updated_at
+) VALUES 
+-- Lunes Semana 1 - Bloques
+('550e8400-e29b-41d4-a716-446655441011', '550e8400-e29b-41d4-a716-446655440101', 'strength', 'Fuerza Principal', 'Trabajo de fuerza con énfasis en técnica', 25, 1, NULL, 180, 1, 'Enfócate en la técnica perfecta', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655441012', '550e8400-e29b-41d4-a716-446655440101', 'metcon', 'Metcon', 'Circuito de alta intensidad', 15, 3, 15, 60, 2, 'Pace sostenible', NOW(), NOW()),
+
+-- Miércoles Semana 1 - Bloques
+('550e8400-e29b-41d4-a716-446655441021', '550e8400-e29b-41d4-a716-446655440102', 'skill', 'Técnica Gimnasia', 'Práctica de movimientos de gimnasia', 20, 1, NULL, 60, 1, 'Calidad sobre cantidad', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-446655441022', '550e8400-e29b-41d4-a716-446655440102', 'metcon', 'AMRAP 20min', 'Máximas rondas en 20 minutos', 20, 999, 20, 0, 2, 'Pace constante', NOW(), NOW());
+
+-- 5. Crear ejercicios para los bloques
+INSERT INTO block_exercises (
+  id,
+  training_block_id,
+  movement_name,
+  reps,
+  sets,
+  weight,
+  percentage,
+  rest_seconds,
+  order_index,
+  notes,
+  rx_description,
+  scaled_description,
+  created_at,
+  updated_at
+) VALUES 
+-- Fuerza Principal Lunes Semana 1
+('550e8400-e29b-41d4-a716-44665544a001', '550e8400-e29b-41d4-a716-446655441011', 'Back Squat', '5', 5, NULL, '70% 1RM', 180, 1, 'Profundidad completa, control en la bajada', 'Peso según porcentaje 1RM', 'Reduce peso 10-15% o goblet squat', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-44665544a002', '550e8400-e29b-41d4-a716-446655441011', 'Overhead Press', '5', 5, NULL, '65% 1RM', 120, 2, 'Press estricto, core activado', 'Peso según porcentaje 1RM', 'Reduce peso o dumbbells', NOW(), NOW()),
+
+-- Metcon Lunes Semana 1
+('550e8400-e29b-41d4-a716-44665544a003', '550e8400-e29b-41d4-a716-446655441012', 'Dumbbell Thrusters', '12', NULL, '15kg each', NULL, 0, 1, 'Movimiento fluido de squat a press', '15kg cada mancuerna', '10kg cada mancuerna', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-44665544a004', '550e8400-e29b-41d4-a716-446655441012', 'Box Jumps', '10', NULL, NULL, NULL, 0, 2, 'Extensión completa arriba del box', 'Box 60cm', 'Box 50cm o step ups', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-44665544a005', '550e8400-e29b-41d4-a716-446655441012', 'Kettlebell Swings', '15', NULL, '20kg', NULL, 0, 3, 'Swing hasta altura de los ojos', '20kg kettlebell', '16kg kettlebell', NOW(), NOW()),
+
+-- Técnica Miércoles Semana 1
+('550e8400-e29b-41d4-a716-44665544a006', '550e8400-e29b-41d4-a716-446655441021', 'Pull-ups', '5', 5, NULL, NULL, 90, 1, 'Rango completo, barbilla sobre barra', 'Pull-ups estrictos', 'Con banda o ring rows', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-44665544a007', '550e8400-e29b-41d4-a716-446655441021', 'Push-ups', '10', 5, NULL, NULL, 60, 2, 'Pecho toca suelo, brazos extendidos', 'Push-ups regulares', 'Desde rodillas o inclinados', NOW(), NOW()),
+
+-- AMRAP Miércoles Semana 1
+('550e8400-e29b-41d4-a716-44665544a008', '550e8400-e29b-41d4-a716-446655441022', 'Wall Ball Shots', '10', NULL, '9kg', NULL, 0, 1, 'Target a 3 metros', '9kg ball', '7kg ball', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-44665544a009', '550e8400-e29b-41d4-a716-446655441022', 'Burpees', '5', NULL, NULL, NULL, 0, 2, 'Pecho y muslos tocan suelo', 'Burpees completos', 'Sin salto', NOW(), NOW()),
+('550e8400-e29b-41d4-a716-44665544a010', '550e8400-e29b-41d4-a716-446655441022', 'Air Squats', '15', NULL, NULL, NULL, 0, 3, 'Profundidad completa', 'Air squats', 'Hasta silla', NOW(), NOW());

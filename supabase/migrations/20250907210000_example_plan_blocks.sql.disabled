@@ -1,0 +1,186 @@
+-- Add WOD blocks and exercises to the example plan created in 20250907200000_final_example_plan.sql
+
+DO $$
+DECLARE
+    plan_uuid uuid;
+    w1d1_uuid uuid;
+    w1d2_uuid uuid;
+    w1d3_uuid uuid;
+    w2d1_uuid uuid;
+    w2d2_uuid uuid;
+    w2d3_uuid uuid;
+    
+    -- Block UUIDs
+    w1d1_warmup_uuid uuid;
+    w1d1_strength_uuid uuid;
+    w1d1_metcon_uuid uuid;
+    w1d1_cooldown_uuid uuid;
+    
+    w1d2_warmup_uuid uuid;
+    w1d2_strength_uuid uuid;
+    w1d2_conditioning_uuid uuid;
+    
+    w1d3_warmup_uuid uuid;
+    w1d3_strength_uuid uuid;
+    w1d3_metcon_uuid uuid;
+    
+    w2d1_warmup_uuid uuid;
+    w2d1_skill_uuid uuid;
+    w2d1_strength_uuid uuid;
+    w2d1_metcon_uuid uuid;
+    w2d1_cooldown_uuid uuid;
+    
+    w2d2_warmup_uuid uuid;
+    w2d2_skill_uuid uuid;
+    w2d2_strength_uuid uuid;
+    w2d2_conditioning_uuid uuid;
+    w2d2_cooldown_uuid uuid;
+    
+    w2d3_warmup_uuid uuid;
+    w2d3_strength_uuid uuid;
+    w2d3_metcon_uuid uuid;
+    w2d3_cooldown_uuid uuid;
+    
+BEGIN
+    -- Get the plan and WOD UUIDs
+    SELECT id INTO plan_uuid FROM plans WHERE name = 'CrossFit Foundation 4-Week Program' LIMIT 1;
+    SELECT id INTO w1d1_uuid FROM wods WHERE title = 'Foundation Strength & Conditioning' LIMIT 1;
+    SELECT id INTO w1d2_uuid FROM wods WHERE title = 'Press & Sprint Development' LIMIT 1;
+    SELECT id INTO w1d3_uuid FROM wods WHERE title = 'Deadlift & Mixed Modal' LIMIT 1;
+    SELECT id INTO w2d1_uuid FROM wods WHERE title = 'Front Squat & Gymnastics' LIMIT 1;
+    SELECT id INTO w2d2_uuid FROM wods WHERE title = 'Olympic Lifting & Endurance' LIMIT 1;
+    SELECT id INTO w2d3_uuid FROM wods WHERE title = 'Push Press & High Intensity' LIMIT 1;
+    
+    -- Generate block UUIDs
+    w1d1_warmup_uuid := gen_random_uuid();
+    w1d1_strength_uuid := gen_random_uuid();
+    w1d1_metcon_uuid := gen_random_uuid();
+    w1d1_cooldown_uuid := gen_random_uuid();
+    
+    w1d2_warmup_uuid := gen_random_uuid();
+    w1d2_strength_uuid := gen_random_uuid();
+    w1d2_conditioning_uuid := gen_random_uuid();
+    
+    w1d3_warmup_uuid := gen_random_uuid();
+    w1d3_strength_uuid := gen_random_uuid();
+    w1d3_metcon_uuid := gen_random_uuid();
+    
+    w2d1_warmup_uuid := gen_random_uuid();
+    w2d1_skill_uuid := gen_random_uuid();
+    w2d1_strength_uuid := gen_random_uuid();
+    w2d1_metcon_uuid := gen_random_uuid();
+    w2d1_cooldown_uuid := gen_random_uuid();
+    
+    w2d2_warmup_uuid := gen_random_uuid();
+    w2d2_skill_uuid := gen_random_uuid();
+    w2d2_strength_uuid := gen_random_uuid();
+    w2d2_conditioning_uuid := gen_random_uuid();
+    w2d2_cooldown_uuid := gen_random_uuid();
+    
+    w2d3_warmup_uuid := gen_random_uuid();
+    w2d3_strength_uuid := gen_random_uuid();
+    w2d3_metcon_uuid := gen_random_uuid();
+    w2d3_cooldown_uuid := gen_random_uuid();
+    
+    -- ===========================================
+    -- Week 1, Day 1: Foundation Strength & Conditioning
+    -- ===========================================
+    
+    -- WOD Blocks
+    INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+    (w1d1_warmup_uuid, w1d1_uuid, 'warmup', 'General Warm-up', 'Dynamic movement preparation', 600, 1),
+    (w1d1_strength_uuid, w1d1_uuid, 'strength', 'Back Squat 5x5', 'Build to working weight, then 5 sets of 5 reps', 1200, 2),
+    (w1d1_metcon_uuid, w1d1_uuid, 'amrap', '12 Minute AMRAP', 'As many rounds as possible in 12 minutes', 720, 3),
+    (w1d1_cooldown_uuid, w1d1_uuid, 'cooldown', 'Cool Down & Mobility', 'Static stretching and mobility work', 480, 4);
+    
+    -- Warm-up exercises (W1D1)
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d1_warmup_uuid, id, 20, 1, '20 jumping jacks', '15 jumping jacks' FROM movements_detailed WHERE name = 'Jumping Jacks' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d1_warmup_uuid, id, 15, 2, '15 air squats', '10 air squats' FROM movements_detailed WHERE name = 'Air Squats' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d1_warmup_uuid, id, 10, 3, '10 push-ups', '5 push-ups or knee push-ups' FROM movements_detailed WHERE name = 'Push-ups' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d1_warmup_uuid, id, 20, 4, '20 mountain climbers', '10 mountain climbers' FROM movements_detailed WHERE name = 'Mountain Climbers' LIMIT 1;
+    
+    -- Strength exercise (W1D1)
+    INSERT INTO wod_exercises (block_id, movement_id, sets, reps, percentage, order_index, rx_description, scaled_description)
+    SELECT w1d1_strength_uuid, id, 5, 5, 75, 1, '5x5 @ 75% 1RM', '5x5 @ bodyweight or comfortable load' FROM movements_detailed WHERE name = 'Back Squat' LIMIT 1;
+    
+    -- Metcon exercises (W1D1)
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d1_metcon_uuid, id, 5, 1, '5 pull-ups', '5 ring rows or assisted pull-ups' FROM movements_detailed WHERE name = 'Pull-ups' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d1_metcon_uuid, id, 10, 2, '10 push-ups', '10 knee push-ups' FROM movements_detailed WHERE name = 'Push-ups' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d1_metcon_uuid, id, 15, 3, '15 air squats', '15 air squats' FROM movements_detailed WHERE name = 'Air Squats' LIMIT 1;
+    
+    -- ===========================================
+    -- Week 1, Day 2: Press & Sprint Development
+    -- ===========================================
+    
+    -- WOD Blocks
+    INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+    (w1d2_warmup_uuid, w1d2_uuid, 'warmup', 'Movement Prep', 'Upper body focused warm-up', 600, 1),
+    (w1d2_strength_uuid, w1d2_uuid, 'strength', 'Overhead Press 5x3', 'Build to heavy 3, then 4 working sets', 1200, 2),
+    (w1d2_conditioning_uuid, w1d2_uuid, 'interval', '4 x 200m Sprints', '200m sprint, 90 seconds rest', 480, 3);
+    
+    -- Warm-up exercises (W1D2)
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d2_warmup_uuid, id, 10, 1, '10 arm circles each direction', '10 arm circles each direction' FROM movements_detailed WHERE name = 'Arm Circles' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d2_warmup_uuid, id, 8, 3, '8 push-ups', '5 knee push-ups' FROM movements_detailed WHERE name = 'Push-ups' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d2_warmup_uuid, id, 5, 4, '5 burpees', '5 step-up burpees' FROM movements_detailed WHERE name = 'Burpees' LIMIT 1;
+    
+    -- Strength exercise (W1D2)
+    INSERT INTO wod_exercises (block_id, movement_id, sets, reps, percentage, order_index, rx_description, scaled_description)
+    SELECT w1d2_strength_uuid, id, 5, 3, 85, 1, '5x3 @ 85% 1RM', '5x3 @ moderate load' FROM movements_detailed WHERE name = 'Overhead Press' LIMIT 1;
+    
+    -- Conditioning exercise (W1D2)
+    INSERT INTO wod_exercises (block_id, movement_id, distance, order_index, rx_description, scaled_description)
+    SELECT w1d2_conditioning_uuid, id, 200, 1, '200m sprint @ 90% effort', '200m run @ moderate pace' FROM movements_detailed WHERE name = 'Running' LIMIT 1;
+    
+    -- ===========================================
+    -- Week 1, Day 3: Deadlift & Mixed Modal
+    -- ===========================================
+    
+    -- WOD Blocks
+    INSERT INTO wod_blocks (id, wod_id, type, title, description, duration, order_index) VALUES
+    (w1d3_warmup_uuid, w1d3_uuid, 'warmup', 'Hip Hinge Prep', 'Prepare for deadlift movement pattern', 600, 1),
+    (w1d3_strength_uuid, w1d3_uuid, 'strength', 'Deadlift 1RM', 'Work up to 1 rep max deadlift', 1500, 2),
+    (w1d3_metcon_uuid, w1d3_uuid, 'fortime', '15-12-9 For Time', 'Complete for time, 12 minute cap', 720, 3);
+    
+    -- Warm-up exercises (W1D3)
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d3_warmup_uuid, id, 15, 1, '15 good mornings with PVC', '15 good mornings bodyweight' FROM movements_detailed WHERE name = 'Good Mornings' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d3_warmup_uuid, id, 15, 3, '15 glute bridges', '15 glute bridges' FROM movements_detailed WHERE name = 'Glute Bridges' LIMIT 1;
+    
+    -- Add rowing warm-up if available
+    INSERT INTO wod_exercises (block_id, movement_id, distance, order_index, rx_description, scaled_description)
+    SELECT w1d3_warmup_uuid, id, 250, 4, '250m easy row', '250m easy row' FROM movements_detailed WHERE name = 'Row' LIMIT 1;
+    
+    -- Strength exercise (W1D3)
+    INSERT INTO wod_exercises (block_id, movement_id, sets, reps, order_index, rx_description, scaled_description)
+    SELECT w1d3_strength_uuid, id, 1, 1, 1, '1 rep max deadlift', 'Heavy single deadlift' FROM movements_detailed WHERE name = 'Deadlifts' LIMIT 1;
+    
+    -- Metcon exercises (W1D3)
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d3_metcon_uuid, id, 15, 1, '15-12-9 deadlifts @ 225/155 lbs', '15-12-9 deadlifts @ 135/95 lbs' FROM movements_detailed WHERE name = 'Deadlifts' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d3_metcon_uuid, id, 15, 2, '15-12-9 box jumps @ 24/20 inch', '15-12-9 box jumps @ 20/16 inch or step-ups' FROM movements_detailed WHERE name = 'Box Jumps' LIMIT 1;
+    
+    INSERT INTO wod_exercises (block_id, movement_id, reps, order_index, rx_description, scaled_description)
+    SELECT w1d3_metcon_uuid, id, 15, 3, '15-12-9 burpees', '15-12-9 burpees' FROM movements_detailed WHERE name = 'Burpees' LIMIT 1;
+    
+END $$;

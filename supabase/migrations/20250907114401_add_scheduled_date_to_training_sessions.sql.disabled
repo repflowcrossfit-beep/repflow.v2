@@ -1,0 +1,32 @@
+-- Agregar campo scheduled_date a training_sessions para mostrar entrenamientos en calendario
+
+DO $$
+BEGIN
+    -- Agregar campo scheduled_date si no existe
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns 
+        WHERE table_name = 'training_sessions' 
+        AND column_name = 'scheduled_date'
+    ) THEN
+        ALTER TABLE training_sessions 
+        ADD COLUMN scheduled_date date;
+        
+        RAISE NOTICE '✅ Campo scheduled_date agregado a training_sessions';
+    ELSE
+        RAISE NOTICE 'ℹ️  Campo scheduled_date ya existe en training_sessions';
+    END IF;
+
+    -- Crear índice para búsquedas rápidas por fecha
+    CREATE INDEX IF NOT EXISTS idx_training_sessions_scheduled_date 
+    ON training_sessions(scheduled_date);
+    
+    RAISE NOTICE '✅ Índice en scheduled_date creado';
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE NOTICE '❌ Error durante la migración: %', SQLERRM;
+        RAISE;
+END $$;
+
+-- Comentario explicativo
+COMMENT ON COLUMN training_sessions.scheduled_date IS 'Fecha programada para realizar la sesión de entrenamiento. Se usa para mostrar en el calendario.';

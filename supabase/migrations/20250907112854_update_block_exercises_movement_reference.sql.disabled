@@ -1,0 +1,24 @@
+-- Actualizar la referencia de movement_id en block_exercises para que apunte a movements_detailed
+-- en lugar de movements
+
+DO $$
+BEGIN
+    -- Eliminar la constraint existente si existe
+    ALTER TABLE block_exercises DROP CONSTRAINT IF EXISTS block_exercises_movement_id_fkey;
+    RAISE NOTICE '✅ Eliminada constraint anterior block_exercises_movement_id_fkey';
+
+    -- Crear la nueva constraint que referencia movements_detailed
+    ALTER TABLE block_exercises 
+    ADD CONSTRAINT block_exercises_movement_id_fkey 
+    FOREIGN KEY (movement_id) REFERENCES movements_detailed(id) ON DELETE CASCADE;
+    RAISE NOTICE '✅ Creada nueva constraint que referencia movements_detailed';
+
+    -- Hacer que movement_id sea opcional (nullable) ya que puede haber ejercicios sin movimiento asociado
+    ALTER TABLE block_exercises ALTER COLUMN movement_id DROP NOT NULL;
+    RAISE NOTICE '✅ Campo movement_id ahora es opcional';
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE NOTICE '❌ Error durante la migración: %', SQLERRM;
+        RAISE;
+END $$;

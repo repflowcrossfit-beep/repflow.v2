@@ -1,0 +1,290 @@
+-- Parte 3: Ejercicios para Viernes (Fuerza Auxiliar + For Time)
+
+WITH block_data AS (
+  SELECT 
+    tb.id as block_id,
+    tb.block_type,
+    tb.block_name,
+    tb.order_index as block_order,
+    pw.week_number,
+    ts.day_of_week
+  FROM training_blocks tb
+  JOIN training_sessions ts ON tb.training_session_id = ts.id
+  JOIN plan_weeks pw ON ts.plan_week_id = pw.id
+  JOIN training_plans tp ON pw.plan_id = tp.id
+  WHERE tp.plan_name = 'Plan CrossFit Intermedio - 4 Semanas'
+),
+
+-- Ejercicios para FUERZA AUXILIAR (Viernes)
+auxiliary_strength AS (
+  INSERT INTO block_exercises (
+    id,
+    training_block_id,
+    movement_id,
+    exercise_name,
+    reps,
+    weight_kg,
+    rest_seconds,
+    order_index,
+    notes,
+    scaling_options,
+    created_at,
+    updated_at
+  )
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Deadlift' LIMIT 1),
+    'Romanian Deadlift',
+    CASE block_data.week_number
+      WHEN 1 THEN 12
+      WHEN 2 THEN 10
+      WHEN 3 THEN 8
+      WHEN 4 THEN 15
+    END,
+    CASE block_data.week_number
+      WHEN 1 THEN 40
+      WHEN 2 THEN 50
+      WHEN 3 THEN 60
+      WHEN 4 THEN 35
+    END,
+    90,
+    1,
+    'Enfócate en la fase excéntrica, control total',
+    '[{"level": "RX", "description": "Peso prescrito"}, {"level": "Scaled", "description": "Reduce 10kg"}, {"level": "Beginner", "description": "Con dumbbells"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'strength' 
+    AND block_data.day_of_week = 5
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Dumbbell Row' LIMIT 1),
+    'Dumbbell Bent-Over Row',
+    CASE block_data.week_number
+      WHEN 1 THEN 10
+      WHEN 2 THEN 8
+      WHEN 3 THEN 6
+      WHEN 4 THEN 12
+    END,
+    CASE block_data.week_number
+      WHEN 1 THEN 20
+      WHEN 2 THEN 25
+      WHEN 3 THEN 30
+      WHEN 4 THEN 17.5
+    END,
+    60,
+    2,
+    'Cada brazo, mantén core estable',
+    '[{"level": "RX", "description": "Peso prescrito"}, {"level": "Scaled", "description": "Reduce peso"}, {"level": "Beginner", "description": "Con apoyo en banco"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'strength' 
+    AND block_data.day_of_week = 5
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Kettlebell Press' LIMIT 1),
+    'Single Arm Kettlebell Press',
+    CASE block_data.week_number
+      WHEN 1 THEN 8
+      WHEN 2 THEN 6
+      WHEN 3 THEN 5
+      WHEN 4 THEN 10
+    END,
+    CASE block_data.week_number
+      WHEN 1 THEN 16
+      WHEN 2 THEN 20
+      WHEN 3 THEN 24
+      WHEN 4 THEN 12
+    END,
+    75,
+    3,
+    'Cada brazo, press estricto desde el hombro',
+    '[{"level": "RX", "description": "Peso prescrito"}, {"level": "Scaled", "description": "Reduce peso"}, {"level": "Beginner", "description": "Con dumbbell"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'strength' 
+    AND block_data.day_of_week = 5
+  RETURNING 1
+),
+
+-- Ejercicios para FOR TIME (Viernes)
+fortime_exercises AS (
+  INSERT INTO block_exercises (
+    id,
+    training_block_id,
+    movement_id,
+    exercise_name,
+    reps,
+    weight_kg,
+    rest_seconds,
+    order_index,
+    notes,
+    scaling_options,
+    created_at,
+    updated_at
+  )
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Clean and Jerk' LIMIT 1),
+    'Clean and Jerks',
+    CASE block_data.week_number
+      WHEN 1 THEN 15
+      WHEN 2 THEN 12
+      WHEN 3 THEN 21
+      WHEN 4 THEN 9
+    END,
+    CASE block_data.week_number
+      WHEN 1 THEN 35
+      WHEN 2 THEN 40
+      WHEN 3 THEN 43
+      WHEN 4 THEN 30
+    END,
+    0,
+    1,
+    'Movimiento completo ground to overhead',
+    '[{"level": "RX", "description": "Peso prescrito"}, {"level": "Scaled", "description": "Reduce peso o DB thrusters"}, {"level": "Beginner", "description": "DB deadlift + press"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 5
+    AND block_data.block_order = 2
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Box Jump' LIMIT 1),
+    'Box Jumps',
+    CASE block_data.week_number
+      WHEN 1 THEN 15
+      WHEN 2 THEN 12
+      WHEN 3 THEN 21
+      WHEN 4 THEN 9
+    END,
+    NULL,
+    0,
+    2,
+    'Step down para preservar articulaciones',
+    '[{"level": "RX", "description": "Box 60cm/50cm"}, {"level": "Scaled", "description": "Box más bajo"}, {"level": "Beginner", "description": "Step ups"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 5
+    AND block_data.block_order = 2
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Double Under' LIMIT 1),
+    'Double Unders',
+    CASE block_data.week_number
+      WHEN 1 THEN 30
+      WHEN 2 THEN 24
+      WHEN 3 THEN 42
+      WHEN 4 THEN 18
+    END,
+    NULL,
+    0,
+    3,
+    'Cuerda pasa dos veces por cada salto',
+    '[{"level": "RX", "description": "Double unders"}, {"level": "Scaled", "description": "60 single unders"}, {"level": "Beginner", "description": "120 single unders"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 5
+    AND block_data.block_order = 2
+  RETURNING 1
+)
+
+-- Programar algunas sesiones con fechas específicas para ver en el calendario
+INSERT INTO training_sessions (
+  id,
+  plan_week_id,
+  day_of_week,
+  session_name,
+  session_description,
+  scheduled_date,
+  estimated_duration_minutes,
+  difficulty_override,
+  warm_up_notes,
+  cool_down_notes,
+  coach_notes,
+  equipment_override,
+  order_index,
+  is_rest_day,
+  created_at,
+  updated_at
+)
+SELECT 
+  gen_random_uuid(),
+  pw.id,
+  session_day,
+  CASE 
+    WHEN session_day = 1 THEN 'Lunes - Fuerza + Metcon'
+    WHEN session_day = 3 THEN 'Miércoles - Técnica + AMRAP'
+    WHEN session_day = 5 THEN 'Viernes - Fuerza + For Time'
+  END,
+  'Sesión programada para calendario',
+  CASE pw.week_number
+    WHEN 1 THEN 
+      CASE 
+        WHEN session_day = 1 THEN '2025-09-09'
+        WHEN session_day = 3 THEN '2025-09-11'
+        WHEN session_day = 5 THEN '2025-09-13'
+      END
+    WHEN 2 THEN 
+      CASE 
+        WHEN session_day = 1 THEN '2025-09-16'
+        WHEN session_day = 3 THEN '2025-09-18'
+        WHEN session_day = 5 THEN '2025-09-20'
+      END
+    WHEN 3 THEN 
+      CASE 
+        WHEN session_day = 1 THEN '2025-09-23'
+        WHEN session_day = 3 THEN '2025-09-25'
+        WHEN session_day = 5 THEN '2025-09-27'
+      END
+    WHEN 4 THEN 
+      CASE 
+        WHEN session_day = 1 THEN '2025-09-30'
+        WHEN session_day = 3 THEN '2025-10-02'
+        WHEN session_day = 5 THEN '2025-10-04'
+      END
+  END::date,
+  60,
+  'RX',
+  'Movilidad dinámica 10min',
+  'Estiramiento estático 5min',
+  'Sigue el plan tal como está estructurado',
+  '["barbell", "dumbbells", "kettlebells", "pull-up bar", "box", "jump rope", "wall ball"]',
+  CASE 
+    WHEN session_day = 1 THEN 1
+    WHEN session_day = 3 THEN 2
+    WHEN session_day = 5 THEN 3
+  END,
+  false,
+  NOW(),
+  NOW()
+FROM plan_weeks pw
+JOIN training_plans tp ON pw.plan_id = tp.id,
+unnest(ARRAY[1, 3, 5]) as session_day
+WHERE tp.plan_name = 'Plan CrossFit Intermedio - 4 Semanas'
+ON CONFLICT DO NOTHING;

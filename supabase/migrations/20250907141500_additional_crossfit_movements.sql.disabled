@@ -1,0 +1,186 @@
+-- Agregar más movimientos específicos de CrossFit y completar la base de datos
+
+-- OLYMPIC LIFTS ADICIONALES
+INSERT INTO movements_detailed (
+  name, category, unit, description, instructions, tips, common_mistakes, 
+  equipment, muscles, difficulty, variations
+) VALUES
+-- Hang Clean
+('Hang Clean', 'olympic', 'weight',
+'Variación del clean que inicia desde la posición colgante (hang position)',
+'["1. Sostén la barra a la altura de caderas", "2. Flexiona ligeramente caderas y rodillas", "3. Extiende explosivamente caderas y rodillas", "4. Lleva la barra a los hombros", "5. Recibe en posición de front squat", "6. Levántate completamente"]',
+'["Inicia el movimiento con las caderas", "Mantén la barra cerca del cuerpo", "Transición rápida bajo la barra", "Codos altos en la recepción"]',
+'["Separar la barra del cuerpo", "No usar las caderas", "Codos bajos en recepción", "No extender completamente"]',
+'["Barra olímpica", "Discos de peso"]',
+'["Cuádriceps", "Glúteos", "Trapecio", "Deltoides", "Core"]',
+'intermediate',
+'["Power Hang Clean", "Hang Power Clean", "Hang Clean & Jerk"]'),
+
+-- Front Squat
+('Front Squat', 'strength', 'weight',
+'Sentadilla con la barra posicionada en la parte frontal de los hombros',
+'["1. Coloca la barra en el rack frontal", "2. Mantén los codos altos", "3. Baja manteniendo el torso erguido", "4. Desciende hasta profundidad completa", "5. Empuja hacia arriba manteniendo los codos altos"]',
+'["Mantén los codos altos durante todo el movimiento", "El torso debe mantenerse más erguido que en back squat", "La barra se apoya en los deltoides, no en las manos"]',
+'["Codos bajos", "Inclinarse hacia adelante", "Perder la barra", "No bajar lo suficiente"]',
+'["Barra olímpica", "Rack", "Discos de peso"]',
+'["Cuádriceps", "Core", "Deltoides anteriores", "Glúteos"]',
+'intermediate',
+'["Goblet Squat", "Dumbbell Front Squat", "Safety Bar Front Squat"]'),
+
+-- Overhead Squat
+('Overhead Squat', 'olympic', 'weight',
+'Sentadilla manteniendo la barra por encima de la cabeza con brazos extendidos',
+'["1. Coloca la barra overhead con agarre amplio", "2. Mantén los brazos completamente extendidos", "3. Baja a sentadilla manteniendo la barra sobre la cabeza", "4. Mantén el torso erguido", "5. Levántate manteniendo la posición overhead"]',
+'["Requiere excelente movilidad de hombros y tobillos", "Mantén la barra directamente sobre la cabeza", "Core muy activado", "Practica sin peso primero"]',
+'["Barra hacia adelante o atrás", "Falta de movilidad", "Perder tensión en los hombros", "No bajar completamente"]',
+'["Barra olímpica", "Discos de peso"]',
+'["Cuádriceps", "Glúteos", "Core", "Deltoides", "Estabilizadores"]',
+'advanced',
+'["Overhead Squat con PVC", "Dumbbell Overhead Squat", "Single Arm Overhead Squat"]'),
+
+-- Thrusters
+('Thrusters', 'olympic', 'weight',
+'Combinación de front squat con overhead press en un movimiento fluido',
+'["1. Sostén la barra en posición de front squat", "2. Realiza una sentadilla completa", "3. Al subir, usa el momentum para presionar la barra overhead", "4. Extiende completamente los brazos", "5. Baja la barra a los hombros y repite"]',
+'["Movimiento fluido sin pausas", "Usa las piernas para ayudar al press", "Mantén los codos altos", "Respira en la posición overhead"]',
+'["Pausar entre squat y press", "No usar las piernas", "Codos bajos", "Presionar antes de tiempo"]',
+'["Barra olímpica", "Mancuernas", "Discos de peso"]',
+'["Cuerpo completo", "Cuádriceps", "Deltoides", "Core", "Tríceps"]',
+'intermediate',
+'["Dumbbell Thrusters", "Single Arm Thrusters", "Cluster"]');
+
+-- GYMNASTICS ADICIONALES
+INSERT INTO movements_detailed (
+  name, category, unit, description, instructions, tips, common_mistakes, 
+  equipment, muscles, difficulty, variations
+) VALUES
+-- Toes to Bar
+('Toes to Bar', 'gymnastics', 'reps',
+'Ejercicio de core donde se llevan los pies hasta tocar la barra mientras se cuelga',
+'["1. Cuelga de la barra con agarre prono", "2. Genera un ligero swing", "3. Lleva las rodillas hacia el pecho", "4. Extiende las piernas para tocar la barra con los pies", "5. Baja controladamente manteniendo el swing"]',
+'["Usa el swing para generar momentum", "Mantén las piernas juntas", "Toca la barra con los pies, no con las espinillas", "Timing es crucial"]',
+'["No usar swing", "Separar las piernas", "No tocar completamente la barra", "Perder el ritmo"]',
+'["Barra de dominadas"]',
+'["Core", "Hip flexores", "Dorsales", "Grip"]',
+'advanced',
+'["Knees to Elbows", "V-ups", "Hanging Leg Raises", "L-sit"]'),
+
+-- Box Jumps
+('Box Jumps', 'gymnastics', 'reps',
+'Salto explosivo sobre una caja o plataforma elevada',
+'["1. Párate frente a la caja", "2. Flexiona caderas y rodillas", "3. Salta explosivamente sobre la caja", "4. Aterriza suavemente con ambos pies", "5. Párate completamente sobre la caja", "6. Baja de manera segura"]',
+'["Aterriza suavemente", "Extiende completamente caderas arriba", "Mira la caja durante el salto", "Baja de manera controlada"]',
+'["Aterrizar duro", "No extender completamente arriba", "Saltar hacia atrás", "Caja muy alta para el nivel"]',
+'["Caja de salto", "Plataforma estable"]',
+'["Cuádriceps", "Glúteos", "Pantorrillas", "Potencia", "Coordinación"]',
+'beginner',
+'["Step-ups", "Lateral Box Jumps", "Single Leg Box Jumps", "Box Jump Overs"]'),
+
+-- Ring Rows
+('Ring Rows', 'gymnastics', 'reps',
+'Ejercicio de tracción horizontal usando anillas, escalable según el ángulo del cuerpo',
+'["1. Ajusta las anillas a la altura deseada", "2. Agarra las anillas y camina hacia adelante", "3. Mantén el cuerpo recto", "4. Tira hacia las anillas llevando el pecho hacia ellas", "5. Baja controladamente"]',
+'["Más vertical = más fácil", "Mantén el cuerpo completamente recto", "Lleva el pecho a las anillas", "Controla la bajada"]',
+'["Flexionar las caderas", "No llegar con el pecho", "Perder tensión en el core", "Manos separándose"]',
+'["Anillas de gimnasia"]',
+'["Dorsales", "Romboides", "Bíceps", "Core", "Grip"]',
+'beginner',
+'["TRX Rows", "Incline Pull-ups", "Australian Pull-ups"]'),
+
+-- Wall Balls
+('Wall Balls', 'cardio', 'reps',
+'Ejercicio que combina sentadilla con lanzamiento de balón medicinal contra la pared',
+'["1. Sostén el balón al pecho", "2. Realiza una sentadilla completa", "3. Al subir, lanza el balón hacia arriba contra la pared", "4. Atrapa el balón en el descenso", "5. Inmediatamente baja a la siguiente sentadilla"]',
+'["Movimiento fluido sin pausas", "Usa las piernas para impulsar", "Apunta a un punto específico en la pared", "Mantén el ritmo constante"]',
+'["Pausar entre repeticiones", "No usar las piernas", "Lanzar muy bajo o muy alto", "Perder el balón"]',
+'["Balón medicinal", "Pared"]',
+'["Cuádriceps", "Glúteos", "Deltoides", "Core", "Coordinación"]',
+'intermediate',
+'["Goblet Squats", "Medicine Ball Cleans", "Slam Balls"]');
+
+-- CARDIO ADICIONALES
+INSERT INTO movements_detailed (
+  name, category, unit, description, instructions, tips, common_mistakes, 
+  equipment, muscles, difficulty, variations
+) VALUES
+-- Rowing
+('Rowing', 'cardio', 'distance',
+'Ejercicio cardiovascular en máquina de remo que simula el movimiento de remar',
+'["1. Siéntate con las piernas extendidas", "2. Agarra el mango con ambas manos", "3. Inicia con las piernas, luego el torso, finalmente los brazos", "4. Tira hasta que el mango llegue al pecho", "5. Regresa invirtiendo el orden: brazos, torso, piernas"]',
+'["Secuencia correcta: piernas-torso-brazos", "Mantén la espalda recta", "No uses solo los brazos", "Ritmo constante y controlado"]',
+'["Usar solo los brazos", "Secuencia incorrecta", "Encorvarse", "Tirar demasiado alto o bajo"]',
+'["Máquina de remo"]',
+'["Piernas", "Espalda", "Brazos", "Core", "Sistema cardiovascular"]',
+'beginner',
+'["Sprint Rowing", "Steady State Rowing", "Pyramid Rowing"]'),
+
+-- Assault Bike
+('Assault Bike', 'cardio', 'time',
+'Ejercicio cardiovascular en bicicleta que utiliza brazos y piernas simultáneamente',
+'["1. Ajusta el asiento a la altura correcta", "2. Agarra las manijas firmemente", "3. Pedalea coordinando brazos y piernas", "4. Mantén una postura erguida", "5. Respira de manera rítmica"]',
+'["Usa brazos y piernas por igual", "Mantén postura erguida", "No te inclines demasiado hacia adelante", "Ritmo sostenible"]',
+'["Solo usar piernas", "Inclinarse demasiado", "Agarrar muy fuerte", "Ritmo insostenible"]',
+'["Assault bike o Air bike"]',
+'["Piernas", "Brazos", "Core", "Sistema cardiovascular"]',
+'beginner',
+'["Sprint intervals", "Steady state", "Tabata"]'),
+
+-- Kettlebell Swings
+('Kettlebell Swings', 'cardio', 'reps',
+'Ejercicio explosivo de cadera que balancea una kettlebell desde entre las piernas hasta la altura de los hombros',
+'["1. Párate con los pies ligeramente más anchos que los hombros", "2. Sostén la kettlebell con ambas manos", "3. Inicia el swing llevando la kettlebell entre las piernas", "4. Extiende explosivamente las caderas", "5. Deja que la kettlebell suba hasta los hombros"]',
+'["El poder viene de las caderas, no de los brazos", "Mantén la espalda neutral", "La kettlebell flota al final", "Respira en el punto más alto"]',
+'["Usar los brazos para levantar", "Flexionar las rodillas demasiado", "Extender demasiado hacia atrás", "Perder control de la kettlebell"]',
+'["Kettlebell"]',
+'["Glúteos", "Isquiotibiales", "Core", "Deltoides", "Sistema cardiovascular"]',
+'beginner',
+'["Single Arm Swings", "American Swings", "Kettlebell Snatches"]');
+
+-- ACCESSORY ADICIONALES
+INSERT INTO movements_detailed (
+  name, category, unit, description, instructions, tips, common_mistakes, 
+  equipment, muscles, difficulty, variations
+) VALUES
+-- Turkish Get-up
+('Turkish Get-up', 'accessory', 'reps',
+'Ejercicio complejo que consiste en levantarse del suelo hasta estar de pie manteniendo un peso overhead',
+'["1. Acuéstate con el brazo extendido sosteniendo el peso", "2. Flexiona la rodilla del mismo lado", "3. Rueda hacia el codo libre", "4. Presiona hasta sentarte", "5. Levántate a posición de pie", "6. Revierte todos los pasos"]',
+'["Movimiento lento y controlado", "Nunca quites la vista del peso", "Domina cada posición", "Practica sin peso primero"]',
+'["Movimiento muy rápido", "No mirar el peso", "Saltarse posiciones", "Usar demasiado peso inicialmente"]',
+'["Kettlebell", "Mancuerna"]',
+'["Cuerpo completo", "Core", "Estabilidad", "Coordinación", "Movilidad"]',
+'advanced',
+'["Half Get-up", "Get-up Sit-up", "Windmill"]'),
+
+-- Farmer's Walk
+('Farmers Walk', 'accessory', 'distance',
+'Ejercicio de carga que consiste en caminar llevando pesos pesados en cada mano',
+'["1. Levanta pesos pesados del suelo", "2. Mantén los hombros hacia atrás", "3. Camina con pasos controlados", "4. Mantén una postura erguida", "5. Respira de manera controlada durante la caminata"]',
+'["Postura erguida en todo momento", "Pasos controlados, no muy largos", "Aprieta el core", "No dejes caer los hombros"]',
+'["Inclinarse hacia adelante", "Pasos demasiado largos", "Hombros caídos", "Perder el agarre"]',
+'["Kettlebells", "Mancuernas", "Farmer handles"]',
+'["Grip", "Trapecios", "Core", "Piernas", "Estabilizadores"]',
+'beginner',
+'["Single Arm Carry", "Overhead Carry", "Front Loaded Carry", "Mixed Carry"]'),
+
+-- Face Pulls
+('Face Pulls', 'accessory', 'reps',
+'Ejercicio de tracción que se enfoca en la parte posterior de los hombros y retractores escapulares',
+'["1. Ajusta el cable a la altura de la cara", "2. Agarra la cuerda con agarre prono", "3. Tira hacia la cara separando las manos", "4. Aprieta los omóplatos al final", "5. Regresa controladamente"]',
+'["Mantén los codos altos", "Separa las manos al tirar", "Aprieta los omóplatos", "No uses el cuerpo para balancearte"]',
+'["Codos bajos", "No separar las manos", "Usar impulso", "Tirar muy bajo o muy alto"]',
+'["Máquina de cables", "Cuerda"]',
+'["Deltoides posterior", "Romboides", "Trapecio medio"]',
+'beginner',
+'["Reverse Flyes", "Band Pull-aparts", "Prone Y-T-W"]'),
+
+-- Plank
+('Plank', 'accessory', 'time',
+'Ejercicio isométrico de core donde se mantiene una posición de plancha',
+'["1. Colócate en posición de push-up", "2. Baja a los antebrazos", "3. Mantén el cuerpo en línea recta", "4. Activa el core fuertemente", "5. Respira normalmente", "6. Mantén la posición"]',
+'["Cuerpo completamente recto", "No subas ni bajes las caderas", "Mantén los codos bajo los hombros", "Respira normalmente"]',
+'["Caderas muy altas o muy bajas", "Tensar el cuello", "Contener la respiración", "Perder la forma por mantener el tiempo"]',
+'["Peso corporal", "Colchoneta"]',
+'["Core", "Estabilizadores", "Deltoides", "Glúteos"]',
+'beginner',
+'["Side Plank", "Plank Up-downs", "Plank with Leg Lifts", "RKC Plank"]');

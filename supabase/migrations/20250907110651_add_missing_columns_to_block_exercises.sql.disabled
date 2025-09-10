@@ -1,0 +1,95 @@
+-- Add missing columns to block_exercises table
+-- Based on the error, the table exists but is missing the movement_name column and others
+
+-- Add movement_name column if it doesn't exist
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'movement_name') THEN
+        ALTER TABLE block_exercises ADD COLUMN movement_name text NOT NULL DEFAULT '';
+    END IF;
+END $$;
+
+-- Add other missing columns if they don't exist
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'reps') THEN
+        ALTER TABLE block_exercises ADD COLUMN reps text;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'sets') THEN
+        ALTER TABLE block_exercises ADD COLUMN sets integer;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'weight') THEN
+        ALTER TABLE block_exercises ADD COLUMN weight text;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'percentage') THEN
+        ALTER TABLE block_exercises ADD COLUMN percentage text;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'time') THEN
+        ALTER TABLE block_exercises ADD COLUMN time text;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'rest_seconds') THEN
+        ALTER TABLE block_exercises ADD COLUMN rest_seconds integer DEFAULT 60;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'order_index') THEN
+        ALTER TABLE block_exercises ADD COLUMN order_index integer DEFAULT 0;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'notes') THEN
+        ALTER TABLE block_exercises ADD COLUMN notes text;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'rx_description') THEN
+        ALTER TABLE block_exercises ADD COLUMN rx_description text;
+    END IF;
+END $$;
+
+DO $$ 
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'block_exercises' AND column_name = 'scaled_description') THEN
+        ALTER TABLE block_exercises ADD COLUMN scaled_description text;
+    END IF;
+END $$;
+
+-- Create the index on movement_name if it doesn't exist
+CREATE INDEX IF NOT EXISTS idx_block_exercises_movement ON block_exercises(movement_name);

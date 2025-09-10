@@ -1,0 +1,174 @@
+-- Create training sessions and training blocks for the example plan
+-- This will populate the training_sessions and training_blocks tables
+
+DO $$
+DECLARE
+    plan_uuid uuid;
+    week1_uuid uuid;
+    week2_uuid uuid;
+    week3_uuid uuid;
+    week4_uuid uuid;
+    
+    -- Session UUIDs
+    w1d1_session_uuid uuid;
+    w1d2_session_uuid uuid;
+    w1d3_session_uuid uuid;
+    w2d1_session_uuid uuid;
+    w2d2_session_uuid uuid;
+    w2d3_session_uuid uuid;
+    
+    -- Block UUIDs
+    w1d1_warmup_uuid uuid;
+    w1d1_strength_uuid uuid;
+    w1d1_metcon_uuid uuid;
+    w1d1_cooldown_uuid uuid;
+    
+    w1d2_warmup_uuid uuid;
+    w1d2_strength_uuid uuid;
+    w1d2_conditioning_uuid uuid;
+    
+    w1d3_warmup_uuid uuid;
+    w1d3_strength_uuid uuid;
+    w1d3_metcon_uuid uuid;
+    
+    w2d1_warmup_uuid uuid;
+    w2d1_skill_uuid uuid;
+    w2d1_strength_uuid uuid;
+    w2d1_metcon_uuid uuid;
+    w2d1_cooldown_uuid uuid;
+    
+    w2d2_warmup_uuid uuid;
+    w2d2_skill_uuid uuid;
+    w2d2_strength_uuid uuid;
+    w2d2_conditioning_uuid uuid;
+    w2d2_cooldown_uuid uuid;
+    
+    w2d3_warmup_uuid uuid;
+    w2d3_strength_uuid uuid;
+    w2d3_metcon_uuid uuid;
+    w2d3_cooldown_uuid uuid;
+    
+BEGIN
+    -- Get the plan and weeks UUIDs
+    SELECT id INTO plan_uuid FROM plans WHERE name = 'CrossFit Foundation 4-Week Program' LIMIT 1;
+    SELECT id INTO week1_uuid FROM plan_weeks WHERE plan_id = plan_uuid AND week_number = 1 LIMIT 1;
+    SELECT id INTO week2_uuid FROM plan_weeks WHERE plan_id = plan_uuid AND week_number = 2 LIMIT 1;
+    SELECT id INTO week3_uuid FROM plan_weeks WHERE plan_id = plan_uuid AND week_number = 3 LIMIT 1;
+    SELECT id INTO week4_uuid FROM plan_weeks WHERE plan_id = plan_uuid AND week_number = 4 LIMIT 1;
+    
+    -- Generate session UUIDs
+    w1d1_session_uuid := gen_random_uuid();
+    w1d2_session_uuid := gen_random_uuid();
+    w1d3_session_uuid := gen_random_uuid();
+    w2d1_session_uuid := gen_random_uuid();
+    w2d2_session_uuid := gen_random_uuid();
+    w2d3_session_uuid := gen_random_uuid();
+    
+    -- Generate block UUIDs
+    w1d1_warmup_uuid := gen_random_uuid();
+    w1d1_strength_uuid := gen_random_uuid();
+    w1d1_metcon_uuid := gen_random_uuid();
+    w1d1_cooldown_uuid := gen_random_uuid();
+    
+    w1d2_warmup_uuid := gen_random_uuid();
+    w1d2_strength_uuid := gen_random_uuid();
+    w1d2_conditioning_uuid := gen_random_uuid();
+    
+    w1d3_warmup_uuid := gen_random_uuid();
+    w1d3_strength_uuid := gen_random_uuid();
+    w1d3_metcon_uuid := gen_random_uuid();
+    
+    w2d1_warmup_uuid := gen_random_uuid();
+    w2d1_skill_uuid := gen_random_uuid();
+    w2d1_strength_uuid := gen_random_uuid();
+    w2d1_metcon_uuid := gen_random_uuid();
+    w2d1_cooldown_uuid := gen_random_uuid();
+    
+    w2d2_warmup_uuid := gen_random_uuid();
+    w2d2_skill_uuid := gen_random_uuid();
+    w2d2_strength_uuid := gen_random_uuid();
+    w2d2_conditioning_uuid := gen_random_uuid();
+    w2d2_cooldown_uuid := gen_random_uuid();
+    
+    w2d3_warmup_uuid := gen_random_uuid();
+    w2d3_strength_uuid := gen_random_uuid();
+    w2d3_metcon_uuid := gen_random_uuid();
+    w2d3_cooldown_uuid := gen_random_uuid();
+    
+    -- ===========================================
+    -- CREATE TRAINING SESSIONS - WEEK 1
+    -- ===========================================
+    
+    -- Week 1 Sessions
+    INSERT INTO training_sessions (id, plan_week_id, day_of_week, session_name, session_description, estimated_duration_minutes, difficulty_override, warm_up_notes, cool_down_notes) VALUES
+    (w1d1_session_uuid, week1_uuid, 1, 'Foundation Strength & Conditioning', 'Week 1 Day 1: Establish movement patterns with squats and pulling movements, followed by a moderate intensity metcon.', 60, 'Scaled', 'Dynamic warm-up focusing on hip and shoulder mobility', 'Static stretching and mobility work'),
+    (w1d2_session_uuid, week1_uuid, 3, 'Press & Sprint Development', 'Week 1 Day 2: Upper body pressing strength and short sprint intervals for power development.', 60, 'Scaled', 'Upper body activation and shoulder prep', 'Upper body stretching and cool down'),
+    (w1d3_session_uuid, week1_uuid, 5, 'Deadlift & Mixed Modal', 'Week 1 Day 3: Deadlift strength work followed by mixed modal conditioning combining lifting and cardio.', 60, 'Scaled', 'Hip hinge pattern preparation', 'Lower body and back stretching');
+    
+    -- Week 2 Sessions
+    INSERT INTO training_sessions (id, plan_week_id, day_of_week, session_name, session_description, estimated_duration_minutes, difficulty_override, warm_up_notes, cool_down_notes) VALUES
+    (w2d1_session_uuid, week2_uuid, 1, 'Front Squat & Gymnastics', 'Week 2 Day 1: Front squat progression with gymnastics skill development and conditioning.', 60, 'Scaled', 'Squat mobility and wrist prep for front rack', 'Hip flexors and thoracic spine mobility'),
+    (w2d2_session_uuid, week2_uuid, 3, 'Olympic Lifting & Endurance', 'Week 2 Day 2: Olympic lifting technique work with moderate endurance conditioning.', 60, 'Scaled', 'Dynamic warm-up for explosive movements', 'Hip flexor and shoulder stretching'),
+    (w2d3_session_uuid, week2_uuid, 5, 'Push Press & High Intensity', 'Week 2 Day 3: Push press strength with high-intensity short duration metcon.', 60, 'Scaled', 'Explosive movement preparation', 'Recovery and mobility work');
+    
+    -- ===========================================
+    -- CREATE TRAINING BLOCKS - WEEK 1 DAY 1
+    -- ===========================================
+    
+    INSERT INTO training_blocks (id, training_session_id, block_type, block_name, block_description, duration_minutes, rest_between_exercises, rounds) VALUES
+    (w1d1_warmup_uuid, w1d1_session_uuid, 'warmup', 'General Warm-up', 'Dynamic movement preparation', 10, 0, 1),
+    (w1d1_strength_uuid, w1d1_session_uuid, 'strength', 'Back Squat 5x5', 'Build to working weight, then 5 sets of 5 reps', 20, 180, 5),
+    (w1d1_metcon_uuid, w1d1_session_uuid, 'metcon', '12 Minute AMRAP', 'As many rounds as possible in 12 minutes', 20, 0, NULL),
+    (w1d1_cooldown_uuid, w1d1_session_uuid, 'cooldown', 'Cool Down & Mobility', 'Static stretching and mobility work', 8, 0, 1);
+    
+    -- ===========================================
+    -- CREATE TRAINING BLOCKS - WEEK 1 DAY 2
+    -- ===========================================
+    
+    INSERT INTO training_blocks (id, training_session_id, block_type, block_name, block_description, duration_minutes, rest_between_exercises, rounds) VALUES
+    (w1d2_warmup_uuid, w1d2_session_uuid, 'warmup', 'Movement Prep', 'Upper body focused warm-up', 10, 0, 1),
+    (w1d2_strength_uuid, w1d2_session_uuid, 'strength', 'Overhead Press 5x3', 'Build to heavy 3, then 4 working sets', 20, 180, 5),
+    (w1d2_conditioning_uuid, w1d2_session_uuid, 'metcon', '4 x 200m Sprints', '200m sprint, 90 seconds rest', 8, 90, 4);
+    
+    -- ===========================================
+    -- CREATE TRAINING BLOCKS - WEEK 1 DAY 3
+    -- ===========================================
+    
+    INSERT INTO training_blocks (id, training_session_id, block_type, block_name, block_description, duration_minutes, rest_between_exercises, rounds) VALUES
+    (w1d3_warmup_uuid, w1d3_session_uuid, 'warmup', 'Hip Hinge Prep', 'Prepare for deadlift movement pattern', 10, 0, 1),
+    (w1d3_strength_uuid, w1d3_session_uuid, 'strength', 'Deadlift 1RM', 'Work up to 1 rep max deadlift', 25, 300, 1),
+    (w1d3_metcon_uuid, w1d3_session_uuid, 'metcon', '15-12-9 For Time', 'Complete for time, 12 minute cap', 12, 0, 3);
+    
+    -- ===========================================
+    -- CREATE TRAINING BLOCKS - WEEK 2 DAY 1
+    -- ===========================================
+    
+    INSERT INTO training_blocks (id, training_session_id, block_type, block_name, block_description, duration_minutes, rest_between_exercises, rounds) VALUES
+    (w2d1_warmup_uuid, w2d1_session_uuid, 'warmup', 'Squat Mobility', 'Mobility and activation for squatting', 10, 0, 1),
+    (w2d1_skill_uuid, w2d1_session_uuid, 'skill', 'Handstand Progression', 'Handstand skill development', 10, 0, 1),
+    (w2d1_strength_uuid, w2d1_session_uuid, 'strength', 'Front Squat 4x6', 'Progressive loading front squats', 20, 180, 4),
+    (w2d1_metcon_uuid, w2d1_session_uuid, 'metcon', '10 Minute AMRAP', 'Gymnastics focused conditioning', 10, 0, NULL),
+    (w2d1_cooldown_uuid, w2d1_session_uuid, 'cooldown', 'Recovery & Mobility', 'Cool down and stretch', 5, 0, 1);
+    
+    -- ===========================================
+    -- CREATE TRAINING BLOCKS - WEEK 2 DAY 2
+    -- ===========================================
+    
+    INSERT INTO training_blocks (id, training_session_id, block_type, block_name, block_description, duration_minutes, rest_between_exercises, rounds) VALUES
+    (w2d2_warmup_uuid, w2d2_session_uuid, 'warmup', 'Olympic Lifting Prep', 'Dynamic warm-up for explosive movements', 10, 0, 1),
+    (w2d2_skill_uuid, w2d2_session_uuid, 'skill', 'Clean Technique', 'Power clean progression and technique work', 15, 120, 8),
+    (w2d2_strength_uuid, w2d2_session_uuid, 'strength', 'Power Clean 5RM', 'Work up to 5 rep max power clean', 20, 240, 1),
+    (w2d2_conditioning_uuid, w2d2_session_uuid, 'metcon', '2K Row For Time', 'Complete 2000m row for time', 10, 0, 1),
+    (w2d2_cooldown_uuid, w2d2_session_uuid, 'cooldown', 'Recovery & Mobility', 'Cool down and stretch', 5, 0, 1);
+    
+    -- ===========================================
+    -- CREATE TRAINING BLOCKS - WEEK 2 DAY 3
+    -- ===========================================
+    
+    INSERT INTO training_blocks (id, training_session_id, block_type, block_name, block_description, duration_minutes, rest_between_exercises, rounds) VALUES
+    (w2d3_warmup_uuid, w2d3_session_uuid, 'warmup', 'Explosive Movement Prep', 'Prepare for explosive pressing and high intensity', 10, 0, 1),
+    (w2d3_strength_uuid, w2d3_session_uuid, 'strength', 'Push Press 3RM', 'Work up to 3 rep max push press', 20, 240, 1),
+    (w2d3_metcon_uuid, w2d3_session_uuid, 'metcon', 'Sprint Couplet', 'High intensity short duration workout', 8, 0, 5),
+    (w2d3_cooldown_uuid, w2d3_session_uuid, 'cooldown', 'Recovery & Mobility', 'Cool down and stretch', 5, 0, 1);
+    
+END $$;

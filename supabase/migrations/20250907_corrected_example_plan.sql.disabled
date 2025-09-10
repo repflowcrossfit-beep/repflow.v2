@@ -1,0 +1,114 @@
+-- Create comprehensive 4-week CrossFit example plan
+-- Plan: 4 weeks, 3 sessions per week, 1-hour duration each
+
+-- First, create the plan
+INSERT INTO plans (id, name, description, weeks, target_days, difficulty, is_public, created_by)
+VALUES (
+  'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+  'CrossFit Foundation 4-Week Program',
+  'A comprehensive 4-week CrossFit program designed for intermediate athletes. Features 3 training sessions per week with a mix of strength training, metabolic conditioning, and skill development. Each session is designed to last approximately 60 minutes including warm-up and cool-down.',
+  4,
+  3,
+  'Scaled',
+  true,
+  (SELECT id FROM profiles LIMIT 1)
+);
+
+-- Create weeks for the plan
+INSERT INTO plan_weeks (id, plan_id, week_number, notes) VALUES
+('week1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 1, 'Foundation Week - Focus on movement quality and establishing baseline'),
+('week2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 2, 'Building Week - Increase intensity and complexity'),
+('week3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 3, 'Peak Week - High intensity training with complex movements'),
+('week4-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 4, 'Test Week - Assess progress and prepare for next cycle');
+
+-- Create WODs for Week 1
+-- Week 1, Day 1 - Monday
+INSERT INTO wods (id, title, description, time_cap, difficulty, tags, is_public, created_by)
+VALUES (
+  'w1d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+  'Foundation Strength & Conditioning',
+  'Week 1 Day 1: Establish movement patterns with squats and pulling movements, followed by a moderate intensity metcon.',
+  3600,
+  'Scaled',
+  ARRAY['strength', 'conditioning', 'squats', 'pull-ups'],
+  true,
+  (SELECT id FROM profiles LIMIT 1)
+);
+
+-- Week 1, Day 2 - Wednesday  
+INSERT INTO wods (id, title, description, time_cap, difficulty, tags, is_public, created_by)
+VALUES (
+  'w1d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+  'Press & Sprint Development',
+  'Week 1 Day 2: Upper body pressing strength and short sprint intervals for power development.',
+  3600,
+  'Scaled',
+  ARRAY['pressing', 'sprints', 'power', 'conditioning'],
+  true,
+  (SELECT id FROM profiles LIMIT 1)
+);
+
+-- Week 1, Day 3 - Friday
+INSERT INTO wods (id, title, description, time_cap, difficulty, tags, is_public, created_by)
+VALUES (
+  'w1d3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+  'Deadlift & Mixed Modal',
+  'Week 1 Day 3: Deadlift strength work followed by mixed modal conditioning combining lifting and cardio.',
+  3600,
+  'Scaled',
+  ARRAY['deadlift', 'mixed-modal', 'cardio', 'strength'],
+  true,
+  (SELECT id FROM profiles LIMIT 1)
+);
+
+-- Create WODs for Week 2
+-- Week 2, Day 1 - Monday
+INSERT INTO wods (id, title, description, time_cap, difficulty, tags, is_public, created_by)
+VALUES (
+  'w2d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+  'Front Squat & Gymnastics',
+  'Week 2 Day 1: Front squat progression with gymnastics skill development and conditioning.',
+  3600,
+  'Scaled',
+  ARRAY['front-squat', 'gymnastics', 'progression', 'conditioning'],
+  true,
+  (SELECT id FROM profiles LIMIT 1)
+);
+
+-- Week 2, Day 2 - Wednesday
+INSERT INTO wods (id, title, description, time_cap, difficulty, tags, is_public, created_by)
+VALUES (
+  'w2d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+  'Olympic Lifting & Endurance',
+  'Week 2 Day 2: Olympic lifting technique work with moderate endurance conditioning.',
+  3600,
+  'Scaled',
+  ARRAY['olympic-lifting', 'endurance', 'technique', 'conditioning'],
+  true,
+  (SELECT id FROM profiles LIMIT 1)
+);
+
+-- Week 2, Day 3 - Friday
+INSERT INTO wods (id, title, description, time_cap, difficulty, tags, is_public, created_by)
+VALUES (
+  'w2d3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef',
+  'Push Press & High Intensity',
+  'Week 2 Day 3: Push press strength with high-intensity short duration metcon.',
+  3600,
+  'Scaled',
+  ARRAY['push-press', 'high-intensity', 'short-duration', 'power'],
+  true,
+  (SELECT id FROM profiles LIMIT 1)
+);
+
+-- Link WODs to plan weeks
+INSERT INTO plan_wods (plan_week_id, wod_id, day_of_week, notes) VALUES
+-- Week 1
+('week1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'w1d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 1, 'Monday - Foundation strength day'),
+('week1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'w1d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 3, 'Wednesday - Press and power day'),
+('week1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'w1d3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 5, 'Friday - Deadlift and conditioning day'),
+
+-- Week 2
+('week2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'w2d1-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 1, 'Monday - Front squat progression'),
+('week2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'w2d2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 3, 'Wednesday - Olympic lifting technique'),
+('week2-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 'w2d3-' || 'a1b2c3d4-e5f6-7890-1234-567890abcdef', 5, 'Friday - Push press and intensity');

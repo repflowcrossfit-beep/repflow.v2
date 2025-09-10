@@ -1,0 +1,387 @@
+-- Parte 2: Crear ejercicios específicos para cada bloque del plan de ejemplo
+
+-- Primero obtener los IDs de los bloques creados
+WITH block_data AS (
+  SELECT 
+    tb.id as block_id,
+    tb.block_type,
+    tb.block_name,
+    tb.order_index as block_order,
+    pw.week_number,
+    ts.day_of_week
+  FROM training_blocks tb
+  JOIN training_sessions ts ON tb.training_session_id = ts.id
+  JOIN plan_weeks pw ON ts.plan_week_id = pw.id
+  JOIN plans p ON pw.plan_id = p.id
+  WHERE p.name = 'Plan CrossFit Intermedio - 4 Semanas'
+),
+
+-- Ejercicios para bloques de FUERZA PRINCIPAL (Lunes)
+strength_exercises AS (
+  INSERT INTO block_exercises (
+    id,
+    training_block_id,
+    movement_name,
+    reps,
+    sets,
+    weight,
+    percentage,
+    rest_seconds,
+    order_index,
+    notes,
+    rx_description,
+    scaled_description,
+    created_at,
+    updated_at
+  )
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    'Back Squat',
+    CASE block_data.week_number
+      WHEN 1 THEN '10'
+      WHEN 2 THEN '8'
+      WHEN 3 THEN '5'
+      WHEN 4 THEN '12'
+    END,
+    3,
+    NULL,
+    CASE block_data.week_number
+      WHEN 1 THEN '65% 1RM'
+      WHEN 2 THEN '75% 1RM'
+      WHEN 3 THEN '85% 1RM'
+      WHEN 4 THEN '60% 1RM'
+    END,
+    180,
+    1,
+    CASE block_data.week_number
+      WHEN 1 THEN 'Enfócate en profundidad completa y control'
+      WHEN 2 THEN 'Incrementa el peso, mantén la técnica'
+      WHEN 3 THEN 'Peso máximo con forma perfecta'
+      WHEN 4 THEN 'Recuperación activa, movimiento fluido'
+    END,
+    'Peso completo según porcentaje del 1RM',
+    'Reduce 10-15% el peso o usa goblet squat con kettlebell',
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'strength' 
+    AND block_data.day_of_week = 1 
+    AND block_data.block_order = 1
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    'Overhead Press',
+    CASE block_data.week_number
+      WHEN 1 THEN '8'
+      WHEN 2 THEN '6'
+      WHEN 3 THEN '3'
+      WHEN 4 THEN '10'
+    END,
+    3,
+    NULL,
+    CASE block_data.week_number
+      WHEN 1 THEN '70% 1RM'
+      WHEN 2 THEN '80% 1RM'
+      WHEN 3 THEN '90% 1RM'
+      WHEN 4 THEN '65% 1RM'
+    END,
+    120,
+    2,
+    'Press estricto desde el pecho hasta completamente arriba',
+    'Peso completo según porcentaje del 1RM',
+    'Reduce peso o usa dumbbells, o seated dumbbell press',
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'strength' 
+    AND block_data.day_of_week = 1 
+    AND block_data.block_order = 1
+  RETURNING 1
+),
+
+-- Ejercicios para METCON (Lunes)
+metcon_monday AS (
+  INSERT INTO block_exercises (
+    id,
+    training_block_id,
+    movement_id,
+    exercise_name,
+    reps,
+    weight_kg,
+    rest_seconds,
+    order_index,
+    notes,
+    scaling_options,
+    created_at,
+    updated_at
+  )
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Dumbbell Thruster' LIMIT 1),
+    'Dumbbell Thrusters',
+    CASE block_data.week_number
+      WHEN 1 THEN 12
+      WHEN 2 THEN 15
+      WHEN 3 THEN 18
+      WHEN 4 THEN 10
+    END,
+    CASE block_data.week_number
+      WHEN 1 THEN 15
+      WHEN 2 THEN 17.5
+      WHEN 3 THEN 20
+      WHEN 4 THEN 12.5
+    END,
+    0,
+    1,
+    'Movimiento fluido de squat a press',
+    '[{"level": "RX", "description": "Peso prescrito"}, {"level": "Scaled", "description": "Reduce 5kg por mancuerna"}, {"level": "Beginner", "description": "Goblet squat + press separados"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 1
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Box Jump' LIMIT 1),
+    'Box Jumps',
+    CASE block_data.week_number
+      WHEN 1 THEN 10
+      WHEN 2 THEN 12
+      WHEN 3 THEN 15
+      WHEN 4 THEN 8
+    END,
+    NULL,
+    0,
+    2,
+    'Extensión completa de cadera arriba del box',
+    '[{"level": "RX", "description": "Box 60cm/50cm"}, {"level": "Scaled", "description": "Box 50cm/40cm"}, {"level": "Beginner", "description": "Step ups"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 1
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Kettlebell Swing' LIMIT 1),
+    'Kettlebell Swings',
+    CASE block_data.week_number
+      WHEN 1 THEN 15
+      WHEN 2 THEN 18
+      WHEN 3 THEN 20
+      WHEN 4 THEN 12
+    END,
+    CASE block_data.week_number
+      WHEN 1 THEN 16
+      WHEN 2 THEN 20
+      WHEN 3 THEN 24
+      WHEN 4 THEN 16
+    END,
+    0,
+    3,
+    'Swing hasta la altura de los ojos',
+    '[{"level": "RX", "description": "Peso prescrito"}, {"level": "Scaled", "description": "Reduce 4kg"}, {"level": "Beginner", "description": "Russian swings (pecho)"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 1
+  RETURNING 1
+),
+
+-- Ejercicios para TÉCNICA (Miércoles)
+technique_exercises AS (
+  INSERT INTO block_exercises (
+    id,
+    training_block_id,
+    movement_id,
+    exercise_name,
+    reps,
+    rest_seconds,
+    order_index,
+    notes,
+    scaling_options,
+    created_at,
+    updated_at
+  )
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Pull-up' LIMIT 1),
+    'Pull-ups',
+    CASE block_data.week_number
+      WHEN 1 THEN 5
+      WHEN 2 THEN 7
+      WHEN 3 THEN 10
+      WHEN 4 THEN 6
+    END,
+    60,
+    1,
+    'Rango completo, barbilla sobre la barra',
+    '[{"level": "RX", "description": "Pull-ups estrictos"}, {"level": "Scaled", "description": "Con banda elástica"}, {"level": "Beginner", "description": "Ring rows"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'gymnastics' 
+    AND block_data.day_of_week = 3
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Push-up' LIMIT 1),
+    'Push-ups',
+    CASE block_data.week_number
+      WHEN 1 THEN 8
+      WHEN 2 THEN 12
+      WHEN 3 THEN 15
+      WHEN 4 THEN 10
+    END,
+    60,
+    2,
+    'Pecho toca el suelo, brazos completamente extendidos arriba',
+    '[{"level": "RX", "description": "Push-ups regulares"}, {"level": "Scaled", "description": "Desde rodillas"}, {"level": "Beginner", "description": "Inclined push-ups"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'gymnastics' 
+    AND block_data.day_of_week = 3
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Air Squat' LIMIT 1),
+    'Air Squats',
+    CASE block_data.week_number
+      WHEN 1 THEN 15
+      WHEN 2 THEN 20
+      WHEN 3 THEN 25
+      WHEN 4 THEN 15
+    END,
+    45,
+    3,
+    'Profundidad completa, rodillas alineadas con pies',
+    '[{"level": "RX", "description": "Air squats completos"}, {"level": "Scaled", "description": "Hasta silla"}, {"level": "Beginner", "description": "Squats asistidos"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'gymnastics' 
+    AND block_data.day_of_week = 3
+  RETURNING 1
+),
+
+-- Ejercicios para AMRAP (Miércoles)
+amrap_exercises AS (
+  INSERT INTO block_exercises (
+    id,
+    training_block_id,
+    movement_id,
+    exercise_name,
+    reps,
+    weight_kg,
+    rest_seconds,
+    order_index,
+    notes,
+    scaling_options,
+    created_at,
+    updated_at
+  )
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Wall Ball' LIMIT 1),
+    'Wall Ball Shots',
+    CASE block_data.week_number
+      WHEN 1 THEN 10
+      WHEN 2 THEN 12
+      WHEN 3 THEN 15
+      WHEN 4 THEN 8
+    END,
+    CASE block_data.week_number
+      WHEN 1 THEN 9
+      WHEN 2 THEN 11
+      WHEN 3 THEN 11
+      WHEN 4 THEN 7
+    END,
+    0,
+    1,
+    'Target a 3 metros de altura',
+    '[{"level": "RX", "description": "Peso y altura prescritos"}, {"level": "Scaled", "description": "Peso menor o target más bajo"}, {"level": "Beginner", "description": "Goblet squat + press"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 3
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Burpee' LIMIT 1),
+    'Burpees',
+    CASE block_data.week_number
+      WHEN 1 THEN 5
+      WHEN 2 THEN 7
+      WHEN 3 THEN 10
+      WHEN 4 THEN 4
+    END,
+    NULL,
+    0,
+    2,
+    'Pecho y muslos tocan el suelo, salto con manos arriba',
+    '[{"level": "RX", "description": "Burpees completos"}, {"level": "Scaled", "description": "Sin salto"}, {"level": "Beginner", "description": "Step back burpees"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 3
+
+  UNION ALL
+
+  SELECT 
+    gen_random_uuid(),
+    block_data.block_id,
+    (SELECT id FROM movements_detailed WHERE name = 'Dumbbell Snatch' LIMIT 1),
+    'Dumbbell Snatches',
+    CASE block_data.week_number
+      WHEN 1 THEN 8
+      WHEN 2 THEN 10
+      WHEN 3 THEN 12
+      WHEN 4 THEN 6
+    END,
+    CASE block_data.week_number
+      WHEN 1 THEN 15
+      WHEN 2 THEN 17.5
+      WHEN 3 THEN 20
+      WHEN 4 THEN 12.5
+    END,
+    0,
+    3,
+    'Alterna brazo cada rep, DB debe pasar por línea media',
+    '[{"level": "RX", "description": "Peso prescrito"}, {"level": "Scaled", "description": "Reduce peso"}, {"level": "Beginner", "description": "DB deadlift + upright row"}]'::jsonb,
+    NOW(),
+    NOW()
+  FROM block_data
+  WHERE block_data.block_type = 'metcon' 
+    AND block_data.day_of_week = 3
+  RETURNING 1
+)
+
+-- Los ejercicios para Viernes se crearán en la siguiente consulta
+SELECT 1;

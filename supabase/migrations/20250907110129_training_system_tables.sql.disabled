@@ -1,0 +1,194 @@
+/*
+  # Training System Schema for Enhanced Plans
+
+  1. New Tables
+    - `training_sessions` - Training sessions within plan weeks
+    - `training_blocks` - Individual blocks within training sessions
+    - `block_exercises` - Exercises within training blocks
+
+  2. Structure
+    - Enhanced Plans → Plan Weeks → Training Sessions → Training Blocks → Block Exercises
+    - Hierarchical structure for complete training management
+
+  3. Security
+    - Enable RLS on all tables
+    - Policies for user data access
+*/
+
+-- Training Sessions table (replaces plan_wods for detailed structure)
+CREATE TABLE IF NOT EXISTS training_sessions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  plan_week_id uuid NOT NULL REFERENCES plan_weeks(id) ON DELETE CASCADE,
+  day_of_week integer NOT NULL CHECK (day_of_week >= 1 AND day_of_week <= 7), -- 1=Monday, 7=Sunday
+  session_name text NOT NULL,
+  session_description text,
+  estimated_duration_minutes integer,
+  difficulty_override text CHECK (difficulty_override IN ('RX', 'Scaled', 'Beginner')),
+  warm_up_notes text,
+  cool_down_notes text,
+  coach_notes text,
+  equipment_override text[] DEFAULT '{}',
+  order_index integer DEFAULT 0,
+  is_rest_day boolean DEFAULT false,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now(),
+  UNIQUE(plan_week_id, day_of_week)
+);
+
+-- Training Blocks table (warmup, strength, metcon, etc.)
+CREATE TABLE IF NOT EXISTS training_blocks (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  training_session_id uuid NOT NULL REFERENCES training_sessions(id) ON DELETE CASCADE,
+  block_type text NOT NULL CHECK (block_type IN ('warmup', 'skill', 'strength', 'metcon', 'cooldown', 'note')),
+  block_name text NOT NULL,
+  block_description text,
+  duration_minutes integer,
+  rounds integer,
+  time_cap_minutes integer,
+  rest_between_sets_seconds integer,
+  rest_between_rounds_seconds integer,
+  target_rpe integer CHECK (target_rpe >= 1 AND target_rpe <= 10),
+  scaling_notes text,
+  coach_notes text,
+  order_index integer DEFAULT 0,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+
+-- Block Exercises table (individual exercises within blocks)
+CREATE TABLE IF NOT EXISTS block_exercises (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  training_block_id uuid NOT NULL REFERENCES training_blocks(id) ON DELETE CASCADE,
+  movement_name text NOT NULL, -- Name of the exercise/movement
+  reps text, -- Can be "10", "10-12", "AMRAP", etc.
+  sets integer,
+  weight text, -- Can be "50kg", "bodyweight", "50% 1RM", etc.
+  percentage text, -- % of 1RM as text for flexibility
+  time text, -- Duration for time-based exercises
+  rest_seconds integer DEFAULT 60,
+  order_index integer DEFAULT 0,
+  notes text,
+  rx_description text, -- RX version description
+  scaled_description text, -- Scaled version description
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+
+-- Indexes for performance
+CREATE INDEX IF NOT EXISTS idx_training_sessions_plan_week ON training_sessions(plan_week_id);
+CREATE INDEX IF NOT EXISTS idx_training_sessions_day ON training_sessions(day_of_week);
+CREATE INDEX IF NOT EXISTS idx_training_blocks_session ON training_blocks(training_session_id);
+CREATE INDEX IF NOT EXISTS idx_training_blocks_type ON training_blocks(block_type);
+CREATE INDEX IF NOT EXISTS idx_block_exercises_block ON block_exercises(training_block_id);
+-- NOTE: idx_block_exercises_movement index will be created in the next migration after adding movement_name column
+
+-- Enable Row Level Security
+ALTER TABLE training_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE training_blocks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE block_exercises ENABLE ROW LEVEL SECURITY;
+
+-- RLS Policies for training_sessions (inherit from plan_weeks permissions)
+CREATE POLICY "Users can view training sessions they have access to"
+  ON training_sessions FOR SELECT
+  TO authenticated
+  USING (
+    plan_week_id IN (
+      SELECT pw.id FROM plan_weeks pw
+      JOIN plans p ON pw.plan_id = p.id
+      WHERE p.created_by = auth.uid() 
+         OR p.is_public = true 
+         OR p.organization_id IN (
+           SELECT organization_id 
+           FROM organization_members 
+           WHERE user_id = auth.uid()
+         )
+    )
+  );
+
+CREATE POLICY "Users can manage training sessions in their plans"
+  ON training_sessions FOR ALL
+  TO authenticated
+  USING (
+    plan_week_id IN (
+      SELECT pw.id FROM plan_weeks pw
+      JOIN plans p ON pw.plan_id = p.id
+      WHERE p.created_by = auth.uid()
+    )
+  );
+
+-- RLS Policies for training_blocks (inherit from training_sessions permissions)
+CREATE POLICY "Users can view training blocks they have access to"
+  ON training_blocks FOR SELECT
+  TO authenticated
+  USING (
+    training_session_id IN (
+      SELECT ts.id FROM training_sessions ts
+      JOIN plan_weeks pw ON ts.plan_week_id = pw.id
+      JOIN plans p ON pw.plan_id = p.id
+      WHERE p.created_by = auth.uid() 
+         OR p.is_public = true 
+         OR p.organization_id IN (
+           SELECT organization_id 
+           FROM organization_members 
+           WHERE user_id = auth.uid()
+         )
+    )
+  );
+
+CREATE POLICY "Users can manage training blocks in their sessions"
+  ON training_blocks FOR ALL
+  TO authenticated
+  USING (
+    training_session_id IN (
+      SELECT ts.id FROM training_sessions ts
+      JOIN plan_weeks pw ON ts.plan_week_id = pw.id
+      JOIN plans p ON pw.plan_id = p.id
+      WHERE p.created_by = auth.uid()
+    )
+  );
+
+-- RLS Policies for block_exercises (inherit from training_blocks permissions)
+CREATE POLICY "Users can view block exercises they have access to"
+  ON block_exercises FOR SELECT
+  TO authenticated
+  USING (
+    training_block_id IN (
+      SELECT tb.id FROM training_blocks tb
+      JOIN training_sessions ts ON tb.training_session_id = ts.id
+      JOIN plan_weeks pw ON ts.plan_week_id = pw.id
+      JOIN plans p ON pw.plan_id = p.id
+      WHERE p.created_by = auth.uid() 
+         OR p.is_public = true 
+         OR p.organization_id IN (
+           SELECT organization_id 
+           FROM organization_members 
+           WHERE user_id = auth.uid()
+         )
+    )
+  );
+
+CREATE POLICY "Users can manage block exercises in their blocks"
+  ON block_exercises FOR ALL
+  TO authenticated
+  USING (
+    training_block_id IN (
+      SELECT tb.id FROM training_blocks tb
+      JOIN training_sessions ts ON tb.training_session_id = ts.id
+      JOIN plan_weeks pw ON ts.plan_week_id = pw.id
+      JOIN plans p ON pw.plan_id = p.id
+      WHERE p.created_by = auth.uid()
+    )
+  );
+
+-- Update triggers for timestamps
+CREATE TRIGGER update_training_sessions_updated_at
+  BEFORE UPDATE ON training_sessions
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_training_blocks_updated_at
+  BEFORE UPDATE ON training_blocks
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_block_exercises_updated_at
+  BEFORE UPDATE ON block_exercises
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
